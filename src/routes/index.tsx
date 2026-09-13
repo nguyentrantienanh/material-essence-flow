@@ -268,7 +268,8 @@ function MethodSlide(_: SlideProps) {
 function QuizSlide(_: SlideProps) {
   const [question, setQuestion] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
-  const current = quizItems[question];
+  const current = quizItems[question] ?? quizItems[0];
+  if (!current) return null;
   const choose = (answer: number) => setSelected(answer);
   const next = () => { setQuestion((question + 1) % quizItems.length); setSelected(null); };
   return (
@@ -311,7 +312,9 @@ function Presentation() {
   const [presenting, setPresenting] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.5);
-  const CurrentSlide = slides[current].component;
+  const currentSlide = slides[current] ?? slides[0];
+  if (!currentSlide) return null;
+  const CurrentSlide = currentSlide.component;
 
   const go = useCallback((index: number) => {
     const next = Math.max(0, Math.min(slides.length - 1, index));
@@ -321,8 +324,8 @@ function Presentation() {
   }, []);
 
   useEffect(() => {
-    document.title = `${current + 1}/14 — ${slides[current].title}`;
-  }, [current]);
+    document.title = `${current + 1}/14 — ${currentSlide.title}`;
+  }, [current, currentSlide.title]);
 
   useEffect(() => {
     const resize = () => {
