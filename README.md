@@ -8,9 +8,9 @@ QUAN ĐIỂM CỦA TRIẾT HỌC MÁC – LÊNIN VỀ VẬT CHẤT, PHƯƠNG TH�
 
  Môn: Triết học Mác – Lênin
 
- Thành viên nhóm: …
+ Thành viên nhóm: Nguyễn Thị Tú An, Nguyễn Trần Tiến Anh, Trần Thị Vân Anh
 
- Giảng viên: …
+ Giảng viên: Đoàn Thị Duyên
 
 Slide 2 — Nội dung trình bày
 

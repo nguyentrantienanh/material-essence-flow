@@ -22,9 +22,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import matterImage from "@/assets/matter-motion-editorial.jpg";
 import leninImage from "@/assets/lenin-editorial.jpg";
-import motionImage from "@/assets/motion-editorial.jpg.asset.json";
-import spacetimeImage from "@/assets/spacetime-editorial.jpg.asset.json";
-import growthImage from "@/assets/growth-editorial.jpg.asset.json";
+import motionImage from "@/assets/motion-editorial.jpg";
+import spacetimeImage from "@/assets/spacetime-editorial.jpg";
+import growthImage from "@/assets/growth-editorial.jpg";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
@@ -99,7 +99,7 @@ function SlideFrame({
       {children}
       <div className="slide-footer">
         <span>TRIẾT HỌC MÁC – LÊNIN</span>
-        <span>NHÓM 1 · 20 PHÚT</span>
+        <span>NHÓM 1</span>
       </div>
     </section>
   );
@@ -114,10 +114,26 @@ function CoverSlide(_: SlideProps) {
       <div className="cover-copy">
         <p className="slide-kicker">NHÓM 1 · TRIẾT HỌC MÁC – LÊNIN</p>
         <h1 className="cover-title">VẬT CHẤT<span>PHƯƠNG THỨC &amp; HÌNH THỨC TỒN TẠI</span></h1>
-        <div className="cover-meta">
-          <div><small>MÔN</small><strong>Triết học Mác – Lênin</strong></div>
-          <div><small>THÀNH VIÊN</small><strong>……………………</strong></div>
-          <div><small>GIẢNG VIÊN</small><strong>……………………</strong></div>
+
+        <div className="cover-info-card">
+          <div className="cover-info-item">
+            <span className="info-tag">MÔN HỌC</span>
+            <span className="info-text">Triết học Mác – Lênin</span>
+          </div>
+
+          <div className="cover-info-item">
+            <span className="info-tag">GIẢNG VIÊN HƯỚNG DẪN</span>
+            <span className="info-text teacher-name">Đoàn Thị Duyên</span>
+          </div>
+
+          <div className="cover-info-item cover-members-item">
+            <span className="info-tag">THÀNH VIÊN NHÓM 1</span>
+            <div className="members-list">
+              <div className="member-name-tag"><span className="dot" />Nguyễn Thị Tú An</div>
+              <div className="member-name-tag"><span className="dot" />Nguyễn Trần Tiến Anh</div>
+              <div className="member-name-tag"><span className="dot" />Trần Thị Vân Anh</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -190,8 +206,11 @@ function MotionSlide(_: SlideProps) {
   return (
     <SlideFrame section="PHẦN 02 — PHƯƠNG THỨC TỒN TẠI" title="Vận động" index={6}>
       <div className="motion-hero">
-        <div><h2 className="slide-title-lg">VẬN<br/><em>ĐỘNG</em></h2><p className="slide-body-lg">Mọi sự thay đổi và mọi quá trình diễn ra trong vũ trụ.</p></div>
-        <figure className="motion-visual"><img src={motionImage.url} loading="lazy" width={1536} height={1024} alt="Trái Đất và quỹ đạo chuyển động trong không gian" /><figcaption><Orbit /><span>Vật chất luôn tồn tại trong vận động</span></figcaption></figure>
+        <div className="motion-title-wrap">
+          <h2 className="slide-title-lg motion-title">VẬN <em>ĐỘNG</em></h2>
+          <p className="slide-body-lg">Mọi sự thay đổi và mọi quá trình diễn ra trong vũ trụ.</p>
+        </div>
+        <figure className="motion-visual"><img src={motionImage} loading="lazy" width={1536} height={1024} alt="Trái Đất và quỹ đạo chuyển động trong không gian" /><figcaption><Orbit /><span>Vật chất luôn tồn tại trong vận động</span></figcaption></figure>
       </div>
       <div className="motion-facts"><span>KHÔNG TÁCH RỜI VẬT CHẤT</span><span>VĨNH VIỄN</span><span>TỰ THÂN VẬN ĐỘNG</span></div>
     </SlideFrame>
@@ -226,7 +245,7 @@ function SpaceTimeSlide(_: SlideProps) {
   return (
     <SlideFrame section="PHẦN 02 — HÌNH THỨC TỒN TẠI" title="Không gian và thời gian" index={9}>
       <div className="spacetime-layout">
-        <figure><img src={spacetimeImage.url} loading="lazy" width={1536} height={1024} alt="Lưới không gian ba chiều giao với trục thời gian" /><figcaption>Không gian và thời gian là hình thức tồn tại của vật chất</figcaption></figure>
+        <figure><img src={spacetimeImage} loading="lazy" width={1536} height={1024} alt="Lưới không gian ba chiều giao với trục thời gian" /><figcaption>Không gian và thời gian là hình thức tồn tại của vật chất</figcaption></figure>
         <div className="spacetime-cards"><article><small>KHÔNG GIAN</small><h2>03 <em>chiều</em></h2><p>Vị trí · kích thước · mối quan hệ giữa các sự vật</p></article><article><small>THỜI GIAN</small><h2>01 <em>chiều</em></h2><p>Độ dài · trình tự · nhịp độ của quá trình</p></article></div>
       </div>
     </SlideFrame>
@@ -238,7 +257,7 @@ function PropertiesSlide(_: SlideProps) {
   return (
     <SlideFrame section="PHẦN 02 — KHÔNG GIAN & THỜI GIAN" title="Tính chất" index={10}>
       <h2 className="slide-title">Ba tính chất<br/><em>không thể tách rời</em></h2>
-      <figure className="growth-visual"><img src={growthImage.url} loading="lazy" width={1536} height={1024} alt="Hạt giống nảy mầm và phát triển thành lá" /><figcaption>Mọi quá trình đều diễn ra trong không gian và thời gian cụ thể.</figcaption></figure>
+      <figure className="growth-visual"><img src={growthImage} loading="lazy" width={1536} height={1024} alt="Hạt giống nảy mầm và phát triển thành lá" /><figcaption>Mọi quá trình đều diễn ra trong không gian và thời gian cụ thể.</figcaption></figure>
       <div className="property-stack">{props.map(([n, title, desc]) => <article key={n}><span>{n}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowRight/></article>)}</div>
       <div className="seed-sequence"><span>HẠT GIỐNG</span><i/><Leaf/><i/><span>NẢY MẦM</span><i/><Sparkles/><i/><span>PHÁT TRIỂN</span></div>
     </SlideFrame>
@@ -291,10 +310,31 @@ function QuizSlide(_: SlideProps) {
 
 function QASlide(_: SlideProps) {
   return (
-    <section className="slide-content qa-slide" aria-label="Slide 14: Hỏi và đáp">
+    <section className="slide-content qa-slide" aria-label="Slide 14: Kết thúc">
       <img src={matterImage} loading="lazy" width={1920} height={1088} alt="Minh họa trừu tượng về vật chất và vũ trụ" />
       <div className="qa-overlay" />
-      <div className="qa-copy"><p className="slide-kicker">NHÓM 1 · KẾT THÚC</p><h2>Q<span>&amp;</span>A</h2><p>CẢM ƠN THẦY/CÔ VÀ CÁC BẠN ĐÃ LẮNG NGHE</p><small>NHÓM 1 SẴN SÀNG GIẢI ĐÁP CÂU HỎI.</small></div>
+      <div className="qa-copy">
+        <p className="slide-kicker">NHÓM 1 · KẾT THÚC</p>
+        <h2 className="thanks-heading">CẢM ƠN THẦY/CÔ VÀ CÁC BẠN ĐÃ LẮNG NGHE</h2>
+        
+        <div className="end-credits-card">
+          <div className="end-credit-item">
+            <small className="credit-label">GIẢNG VIÊN HƯỚNG DẪN</small>
+            <strong className="credit-value">Đoàn Thị Duyên</strong>
+          </div>
+          <div className="end-divider" />
+          <div className="end-credit-item">
+            <small className="credit-label">THÀNH VIÊN NHÓM 1</small>
+            <div className="end-members">
+              <span>Nguyễn Thị Tú An</span>
+              <span className="sep">•</span>
+              <span>Nguyễn Trần Tiến Anh</span>
+              <span className="sep">•</span>
+              <span>Trần Thị Vân Anh</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
@@ -306,7 +346,7 @@ const slides = [
   { title: "5 hình thức", component: FormsSlide }, { title: "Vận động & đứng im", component: RestSlide },
   { title: "Không gian & thời gian", component: SpaceTimeSlide }, { title: "Tính chất", component: PropertiesSlide },
   { title: "Mối quan hệ", component: RelationshipSlide }, { title: "Phương pháp luận", component: MethodSlide },
-  { title: "Câu hỏi", component: QuizSlide }, { title: "Q&A", component: QASlide },
+  { title: "Câu hỏi", component: QuizSlide }, { title: "Kết thúc", component: QASlide },
 ];
 
 function Presentation() {
@@ -381,7 +421,7 @@ function Presentation() {
   return (
     <main ref={shellRef} className={`presentation-shell ${presenting ? "is-presenting" : ""}`}>
       <header className="app-toolbar">
-        <div className="brand-lockup"><div>M</div><span><b>TRIẾT HỌC MÁC – LÊNIN</b><small>NHÓM 1 · 20 PHÚT</small></span></div>
+        <div className="brand-lockup"><div>M</div><span><b>TRIẾT HỌC MÁC – LÊNIN</b><small>NHÓM 1</small></span></div>
         <div className="toolbar-actions">
           <Button variant="ghost" size="icon" onClick={() => setOverview(!overview)} title="Xem toàn bộ slide"><Grid2X2/></Button>
           <Button variant="outline" onClick={togglePresent}>{presenting ? <Minimize2/> : <Maximize2/>}<span>{presenting ? "Thoát" : "Trình chiếu"}</span></Button>
