@@ -66,7 +66,7 @@
   button { letter-spacing: 0; }
 }
 
-@keyframes slideFade { from { opacity: 0; } to { opacity: 1; }
+@keyframes slideFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sweep { from { transform: translateX(-140%); } to { transform: translateX(520%); } }
 @keyframes orbit { to { transform: rotate(360deg); } }
 
