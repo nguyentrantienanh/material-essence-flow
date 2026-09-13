@@ -22,6 +22,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import matterImage from "@/assets/matter-motion-editorial.jpg";
 import leninImage from "@/assets/lenin-editorial.jpg";
+import motionImage from "@/assets/motion-editorial.jpg.asset.json";
+import spacetimeImage from "@/assets/spacetime-editorial.jpg.asset.json";
+import growthImage from "@/assets/growth-editorial.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
@@ -188,7 +191,7 @@ function MotionSlide(_: SlideProps) {
     <SlideFrame section="PHẦN 02 — PHƯƠNG THỨC TỒN TẠI" title="Vận động" index={6}>
       <div className="motion-hero">
         <div><h2 className="slide-title-lg">VẬN<br/><em>ĐỘNG</em></h2><p className="slide-body-lg">Mọi sự thay đổi và mọi quá trình diễn ra trong vũ trụ.</p></div>
-        <div className="orbit-diagram"><span className="orbit orbit-a"/><span className="orbit orbit-b"/><span className="orbit orbit-c"/><span className="orbit-core"><Orbit /></span></div>
+        <figure className="motion-visual"><img src={motionImage.url} loading="lazy" width={1536} height={1024} alt="Trái Đất và quỹ đạo chuyển động trong không gian" /><figcaption><Orbit /><span>Vật chất luôn tồn tại trong vận động</span></figcaption></figure>
       </div>
       <div className="motion-facts"><span>KHÔNG TÁCH RỜI VẬT CHẤT</span><span>VĨNH VIỄN</span><span>TỰ THÂN VẬN ĐỘNG</span></div>
     </SlideFrame>
@@ -222,9 +225,9 @@ function RestSlide(_: SlideProps) {
 function SpaceTimeSlide(_: SlideProps) {
   return (
     <SlideFrame section="PHẦN 02 — HÌNH THỨC TỒN TẠI" title="Không gian và thời gian" index={9}>
-      <div className="spacetime-grid">
-        <article><div className="axis-visual"><i/><i/><i/><span>XYZ</span></div><small>KHÔNG GIAN</small><h2>03 <em>chiều</em></h2><p>Vị trí · kích thước · mối quan hệ giữa các sự vật</p></article>
-        <article><div className="time-visual"><span/><i/></div><small>THỜI GIAN</small><h2>01 <em>chiều</em></h2><p>Độ dài · trình tự · nhịp độ của quá trình</p></article>
+      <div className="spacetime-layout">
+        <figure><img src={spacetimeImage.url} loading="lazy" width={1536} height={1024} alt="Lưới không gian ba chiều giao với trục thời gian" /><figcaption>Không gian và thời gian là hình thức tồn tại của vật chất</figcaption></figure>
+        <div className="spacetime-cards"><article><small>KHÔNG GIAN</small><h2>03 <em>chiều</em></h2><p>Vị trí · kích thước · mối quan hệ giữa các sự vật</p></article><article><small>THỜI GIAN</small><h2>01 <em>chiều</em></h2><p>Độ dài · trình tự · nhịp độ của quá trình</p></article></div>
       </div>
     </SlideFrame>
   );
@@ -235,6 +238,7 @@ function PropertiesSlide(_: SlideProps) {
   return (
     <SlideFrame section="PHẦN 02 — KHÔNG GIAN & THỜI GIAN" title="Tính chất" index={10}>
       <h2 className="slide-title">Ba tính chất<br/><em>không thể tách rời</em></h2>
+      <figure className="growth-visual"><img src={growthImage.url} loading="lazy" width={1536} height={1024} alt="Hạt giống nảy mầm và phát triển thành lá" /><figcaption>Mọi quá trình đều diễn ra trong không gian và thời gian cụ thể.</figcaption></figure>
       <div className="property-stack">{props.map(([n, title, desc]) => <article key={n}><span>{n}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowRight/></article>)}</div>
       <div className="seed-sequence"><span>HẠT GIỐNG</span><i/><Leaf/><i/><span>NẢY MẦM</span><i/><Sparkles/><i/><span>PHÁT TRIỂN</span></div>
     </SlideFrame>
@@ -309,6 +313,7 @@ function Presentation() {
   const [current, setCurrent] = useState(0);
   const [overview, setOverview] = useState(false);
   const [presenting, setPresenting] = useState(false);
+  const shellRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.5);
   const currentSlide = slides[current] ?? slides[0];
@@ -354,15 +359,27 @@ function Presentation() {
     return () => window.removeEventListener("keydown", key);
   }, [current, go]);
 
+  useEffect(() => {
+    const syncFullscreen = () => setPresenting(document.fullscreenElement === shellRef.current);
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    return () => document.removeEventListener("fullscreenchange", syncFullscreen);
+  }, []);
+
   const togglePresent = async () => {
-    if (!document.fullscreenElement) { await document.documentElement.requestFullscreen(); setPresenting(true); }
-    else { await document.exitFullscreen(); setPresenting(false); }
+    const shell = shellRef.current;
+    if (!shell) return;
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await shell.requestFullscreen();
+    } catch {
+      setPresenting((value) => !value);
+    }
   };
 
   const progress = useMemo(() => ((current + 1) / slides.length) * 100, [current]);
 
   return (
-    <main className={`presentation-shell ${presenting ? "is-presenting" : ""}`}>
+    <main ref={shellRef} className={`presentation-shell ${presenting ? "is-presenting" : ""}`}>
       <header className="app-toolbar">
         <div className="brand-lockup"><div>M</div><span><b>TRIẾT HỌC MÁC – LÊNIN</b><small>NHÓM 1 · 20 PHÚT</small></span></div>
         <div className="toolbar-actions">
