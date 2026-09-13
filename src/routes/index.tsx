@@ -306,8 +306,7 @@ const slides = [
 ];
 
 function Presentation() {
-  const initial = typeof window === "undefined" ? 0 : Math.max(0, Math.min(13, Number(new URLSearchParams(window.location.search).get("slide") ?? 1) - 1));
-  const [current, setCurrent] = useState(initial);
+  const [current, setCurrent] = useState(0);
   const [overview, setOverview] = useState(false);
   const [presenting, setPresenting] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -315,6 +314,11 @@ function Presentation() {
   const currentSlide = slides[current] ?? slides[0];
   if (!currentSlide) return null;
   const CurrentSlide = currentSlide.component;
+
+  useEffect(() => {
+    const requested = Number(new URLSearchParams(window.location.search).get("slide") ?? 1) - 1;
+    setCurrent(Math.max(0, Math.min(slides.length - 1, requested)));
+  }, []);
 
   const go = useCallback((index: number) => {
     const next = Math.max(0, Math.min(slides.length - 1, index));
